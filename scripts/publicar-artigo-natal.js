@@ -23,7 +23,7 @@ const articleEntry = {
     "casa do papai noel penedo",
     "turismo penedo"
   ],
-  date: "22/11/2026"
+  date: "23/11/2026"
 };
 
 async function main() {
