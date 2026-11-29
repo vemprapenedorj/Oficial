@@ -38,11 +38,11 @@ Formato: Carrossel Instagram 1080x1350 (4:5) — 7 slides
 - **Texto:** Reúne o conforto de hotel ao aconchego de uma pousada familiar. Chalés e bangalôs encantadores com enxovais nobres, atendimento próximo e localização perfeita na avenida principal, a apenas 200m do centrinho.
 - **Destaques:** Bangalôs & Chalés • A 200m do centro • Atendimento exclusivo
 
-### Slide 6 — Pousada Vale do Ermitão
-- **Kicker:** PAZ ABSOLUTA NA MATA
-- **Título:** Pousada Vale do Ermitão
-- **Texto:** Chalés amplos e rústicos integrados à vegetação nativa do Vale do Ermitão. O destino ideal para desconectar da rotina, respirar ar puro, ouvir os pássaros e desfrutar do silêncio da Mantiqueira.
-- **Destaques:** Chalés na mata • Silêncio & Natureza • Refúgio verde
+### Slide 6 — Pousada Valle dos Pássaros
+- **Kicker:** CHALÉS COM HIDRO & LAREIRA
+- **Título:** Valle dos Pássaros
+- **Texto:** Um dos recantos mais românticos de Penedo, cortado por um riacho cristalino. Oferece chalés acolhedores com hidromassagem privativa, lareira, varanda com rede e piscinas cercadas pelo verde da serra.
+- **Destaques:** Hidro & Lareira privativa • Riacho cristalino • Piscinas & Sauna
 
 ### Slide 7 (CTA Final)
 - **Kicker:** ONDE A MAGIA ACONTECE

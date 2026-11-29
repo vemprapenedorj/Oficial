@@ -18,7 +18,7 @@ No carrossel acima, separamos 5 opções de hospedagem apaixonantes para inspira
 🌿 Hotel da Cachoeira (@hoteldacachoeira) — Natureza preservada, rio cristalino, lareira e piscina aquecida.
 ⛰️ Pousada Terraço Penedo (@terraco_penedo) — Uma das melhores vistas da Serra da Índia e delicioso café colonial.
 🌸 Pousada Villa Luna (@pousadavillaluna) — Bangalôs aconchegantes com atendimento acolhedor a 200m do centro.
-🌲 Pousada Vale do Ermitão — Paz absoluta e chalés rústicos em meio à Mata Atlântica.
+🌲 Pousada Valle dos Pássaros (@pousadavalledospassaros) — Chalés românticos com hidro, lareira privativa e riacho cristalino.
 
 Qual desses refúgios combina mais com o estilo de vocês? Conta aqui nos comentários! 👇
 
