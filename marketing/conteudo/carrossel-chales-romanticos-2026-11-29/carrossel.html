@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Clima da Serra a Dois — Vem pra Penedo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #064e3b;
+      --forest-dark: #032b21;
+      --forest-deep: #021c15;
+      --gold: #d4af37;
+      --gold-light: #f5e7a9;
+      --mint: #d1fae5;
+      --ink: #111827;
+      --muted: #9ca3af;
+      --cream: #f6f8f6;
+      --white: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 50px;
+      padding: 50px 0;
+    }
+
+    .slide {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--forest-dark);
+      color: var(--white);
+    }
+
+    /* Imagem de Fundo */
+    .photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+    }
+
+    /* Gradients de Sobreposição */
+    .overlay-capa {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 28, 21, 0.45) 0%,
+        rgba(2, 28, 21, 0.25) 30%,
+        rgba(2, 28, 21, 0.85) 65%,
+        rgba(2, 28, 21, 0.98) 100%
+      );
+    }
+
+    .overlay-card {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 28, 21, 0.5) 0%,
+        rgba(2, 28, 21, 0.15) 35%,
+        rgba(2, 28, 21, 0.75) 60%,
+        rgba(2, 28, 21, 0.98) 95%
+      );
+    }
+
+    /* Header e Footer */
+    .header {
+      position: absolute;
+      z-index: 10;
+      top: 64px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .brand-sub {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .badge-top {
+      padding: 10px 22px;
+      background: rgba(2, 28, 21, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .footer {
+      position: absolute;
+      z-index: 10;
+      left: 72px;
+      right: 72px;
+      bottom: 58px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.02em;
+    }
+
+    .footer-site {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .footer-handle {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Conteúdo Principal */
+    .content-box {
+      position: absolute;
+      z-index: 10;
+      left: 72px;
+      right: 72px;
+      bottom: 140px;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1, h2, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 78px;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+      margin-bottom: 24px;
+      color: var(--white);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 span {
+      color: var(--gold-light);
+    }
+
+    h2 {
+      font-size: 64px;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      font-weight: 900;
+      margin-bottom: 18px;
+      color: var(--white);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    p.lead {
+      font-size: 25px;
+      line-height: 1.5;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 28px;
+      max-width: 900px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Pills / Tags de Recursos */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill::before {
+      content: "✦";
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    /* Capa Específica */
+    .capa-box {
+      bottom: 150px;
+    }
+
+    .swipe-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, var(--gold) 0%, #b89124 100%);
+      color: var(--forest-dark);
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-top: 10px;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Slide Final (CTA) */
+    .slide-cta {
+      background: radial-gradient(circle at 50% 25%, #086b51 0%, var(--forest-dark) 55%, var(--forest-deep) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 80px 140px;
+    }
+
+    .cta-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 30px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      margin-bottom: 36px;
+    }
+
+    .cta-kicker {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .cta-title {
+      font-size: 68px;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .cta-desc {
+      font-size: 25px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 820px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 840px;
+      margin-bottom: 40px;
+    }
+
+    .action-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 20px;
+      padding: 22px 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .action-icon {
+      font-size: 32px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .action-text {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.35;
+    }
+
+    .action-text strong {
+      color: var(--gold-light);
+    }
+
+    .portal-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 48px;
+      background: linear-gradient(135deg, var(--gold) 0%, #b89124 100%);
+      color: var(--forest-dark);
+      border-radius: 999px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: CAPA -->
+  <div class="slide">
+    <img class="photo-bg" src="../../../public/assets/imagens/blog/melhores-hospedagens/intro.jpg" alt="Penedo Hospedagens">
+    <div class="overlay-capa"></div>
+
+    <div class="header">
+      <div class="brand-group">
+        <img class="logo" src="../../../public/assets/imagens/Logo.jpg" alt="Vem pra Penedo">
+        <div class="brand-text">
+          <span class="brand-name">Vem pra Penedo</span>
+          <span class="brand-sub">Guia Oficial do Destino</span>
+        </div>
+      </div>
+      <div class="badge-top">Guia de Hospedagem</div>
+    </div>
+
+    <div class="content-box capa-box">
+      <div class="kicker">DICAS DE HOSPEDAGEM • PENEDO/RJ</div>
+      <h1>O Clima da Serra a Dois:<br><span>Onde Ficar em Penedo</span></h1>
+      <p class="lead">5 refúgios apaixonantes com lareira, hidromassagem e muito aconchego para curtir o clima fresco da montanha.</p>
+      <div class="swipe-cta">
+        <span>Arraste para o lado e confira</span>
+        <span>→</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-site">vemprapenedo.com.br</span>
+      <span class="footer-handle">@vemprapenedo</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: POUSADA SANTA FÉ -->
+  <div class="slide">
+    <img class="photo-bg" src="../../../public/assets/imagens/blog/melhores-hospedagens/santafe-penedo2.jpg" alt="Pousada Santa Fé de Penedo">
+    <div class="overlay-card"></div>
+
+    <div class="header">
+      <div class="brand-group">
+        <img class="logo" src="../../../public/assets/imagens/Logo.jpg" alt="Vem pra Penedo">
+        <div class="brand-text">
+          <span class="brand-name">Vem pra Penedo</span>
+          <span class="brand-sub">Refúgios a Dois</span>
+        </div>
+      </div>
+      <div class="badge-top">Vale do Ermitão</div>
+    </div>
+
+    <div class="content-box">
+      <div class="kicker">VISTA PANORÂMICA & SPA</div>
+      <h2>Pousada Santa Fé</h2>
+      <p class="lead">No alto do Vale do Ermitão, cercada pelas montanhas da Mantiqueira. O refúgio perfeito para relaxar a dois com hidromassagem privativa, piscina de borda infinita e área de spa em meio ao silêncio da mata.</p>
+      <div class="pill-group">
+        <span class="pill">Hidromassagem privativa</span>
+        <span class="pill">Vista para a serra</span>
+        <span class="pill">Spa & Bem-estar</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-site">vemprapenedo.com.br</span>
+      <span class="footer-handle">@vemprapenedo</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: HOTEL DA CACHOEIRA -->
+  <div class="slide">
+    <img class="photo-bg" src="../../../public/assets/imagens/blog/roteiro-2-dias-penedo/hotel-da-cachoeira.jpg" alt="Hotel da Cachoeira">
+    <div class="overlay-card"></div>
+
+    <div class="header">
+      <div class="brand-group">
+        <img class="logo" src="../../../public/assets/imagens/Logo.jpg" alt="Vem pra Penedo">
+        <div class="brand-text">
+          <span class="brand-name">Vem pra Penedo</span>
+          <span class="brand-sub">Refúgios a Dois</span>
+        </div>
+      </div>
+      <div class="badge-top">Natureza Preservada</div>
+    </div>
+
+    <div class="content-box">
+      <div class="kicker">SOM DAS ÁGUAS & LAREIRA</div>
+      <h2>Hotel da Cachoeira</h2>
+      <p class="lead">Um clássico cercado por Mata Atlântica e cortado pelo Rio das Pedras. Oferece chalés acolhedores com lareira para as noites frescas, hidromassagem e piscina aquecida ao ar livre em meio à natureza.</p>
+      <div class="pill-group">
+        <span class="pill">Lareira acesa no chalé</span>
+        <span class="pill">Rio das Pedras</span>
+        <span class="pill">Piscina aquecida</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-site">vemprapenedo.com.br</span>
+      <span class="footer-handle">@vemprapenedo</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: POUSADA TERRAÇO PENEDO -->
+  <div class="slide">
+    <img class="photo-bg" src="../../../public/assets/imagens/logos/logo-pousada-terraco.jpg" alt="Pousada Terraço Penedo">
+    <div class="overlay-card"></div>
+
+    <div class="header">
+      <div class="brand-group">
+        <img class="logo" src="../../../public/assets/imagens/Logo.jpg" alt="Vem pra Penedo">
+        <div class="brand-text">
+          <span class="brand-name">Vem pra Penedo</span>
+          <span class="brand-sub">Refúgios a Dois</span>
+        </div>
+      </div>
+      <div class="badge-top">Serra da Índia</div>
+    </div>
+
+    <div class="content-box">
+      <div class="kicker">VISTA DA SERRA & CUSTO-BENEFÍCIO</div>
+      <h2>Pousada Terraço</h2>
+      <p class="lead">Com uma das vistas mais privilegiadas da Serra da Índia e a poucos metros da Mata Atlântica. Decoração rústica charmosa, hidromassagem, saunas e um delicioso café colonial para começar o dia na serra.</p>
+      <div class="pill-group">
+        <span class="pill">Vista panorâmica</span>
+        <span class="pill">Hidro & Saunas</span>
+        <span class="pill">Café colonial</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-site">vemprapenedo.com.br</span>
+      <span class="footer-handle">@vemprapenedo</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: POUSADA VILLA LUNA -->
+  <div class="slide">
+    <img class="photo-bg" src="../../../public/assets/imagens/blog/roteiro-1-dia-penedo/pousada-villa-luna.jpg" alt="Pousada Villa Luna">
+    <div class="overlay-card"></div>
+
+    <div class="header">
+      <div class="brand-group">
+        <img class="logo" src="../../../public/assets/imagens/Logo.jpg" alt="Vem pra Penedo">
+        <div class="brand-text">
+          <span class="brand-name">Vem pra Penedo</span>
+          <span class="brand-sub">Refúgios a Dois</span>
+        </div>
+      </div>
+      <div class="badge-top">Próximo ao Centro</div>
+    </div>
+
+    <div class="content-box">
+      <div class="kicker">CONFORTO & CUIDADO NOS DETALHES</div>
+      <h2>Pousada Villa Luna</h2>
+      <p class="lead">Reúne o conforto de hotel ao aconchego de uma pousada familiar. Chalés e bangalôs encantadores com enxovais nobres, atendimento próximo e localização perfeita na avenida principal, a apenas 200m do centrinho.</p>
+      <div class="pill-group">
+        <span class="pill">Bangalôs & Chalés</span>
+        <span class="pill">A 200m do centro</span>
+        <span class="pill">Atendimento acolhedor</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-site">vemprapenedo.com.br</span>
+      <span class="footer-handle">@vemprapenedo</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: POUSADA VALE DO ERMITÃO -->
+  <div class="slide">
+    <img class="photo-bg" src="../../../public/assets/imagens/logos/logo-pousada-vale-ermitao.jpg" alt="Pousada Vale do Ermitão">
+    <div class="overlay-card"></div>
+
+    <div class="header">
+      <div class="brand-group">
+        <img class="logo" src="../../../public/assets/imagens/Logo.jpg" alt="Vem pra Penedo">
+        <div class="brand-text">
+          <span class="brand-name">Vem pra Penedo</span>
+          <span class="brand-sub">Refúgios a Dois</span>
+        </div>
+      </div>
+      <div class="badge-top">Descanso & Ar Puro</div>
+    </div>
+
+    <div class="content-box">
+      <div class="kicker">PAZ ABSOLUTA NA MATA</div>
+      <h2>Pousada Vale do Ermitão</h2>
+      <p class="lead">Chalés amplos e rústicos integrados à vegetação nativa do Vale do Ermitão. O destino ideal para desconectar da rotina, respirar ar puro, ouvir o canto dos pássaros e desfrutar do silêncio da serra.</p>
+      <div class="pill-group">
+        <span class="pill">Chalés na mata</span>
+        <span class="pill">Silêncio & Natureza</span>
+        <span class="pill">Refúgio verde</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-site">vemprapenedo.com.br</span>
+      <span class="footer-handle">@vemprapenedo</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: CTA FINAL -->
+  <div class="slide slide-cta">
+    <img class="cta-logo" src="../../../public/assets/imagens/Logo.jpg" alt="Vem pra Penedo">
+    
+    <div class="cta-kicker">ONDE A MAGIA ACONTECE</div>
+    <div class="cta-title">Prontos para curtir o clima da serra a dois?</div>
+    <p class="cta-desc">No portal <strong>Vem Pra Penedo</strong> você confere fotos, comodidades, localização e contato direto de todos esses refúgios para reservar sem intermediários.</p>
+
+    <div class="cta-cards">
+      <div class="action-card">
+        <span class="action-icon">📌</span>
+        <div class="action-text"><strong>Salve este post</strong> para ter essas indicações à mão na hora de planejar sua viagem.</div>
+      </div>
+      <div class="action-card">
+        <span class="action-icon">✈️</span>
+        <div class="action-text"><strong>Compartilhe</strong> com quem você quer levar para curtir esse friozinho na serra com você!</div>
+      </div>
+    </div>
+
+    <div class="portal-button">
+      <span>Acesse o link na bio: vemprapenedo.com.br</span>
+    </div>
+
+    <div class="footer">
+      <span class="footer-site">vemprapenedo.com.br</span>
+      <span class="footer-handle">@vemprapenedo</span>
+    </div>
+  </div>
+
+</body>
+</html>
