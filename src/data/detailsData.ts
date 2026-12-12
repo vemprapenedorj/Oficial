@@ -3673,6 +3673,30 @@ export const DETAILS_DATA: Record<string, DetailItem[]> = {
         "delivery",
         "artesanal"
       ]
+    },
+    {
+      "id": "ristorante-giardino-di-napoli",
+      "title": "Ristorante Giardino di Napoli",
+      "category": "Italiana",
+      "isPremium": false,
+      "image": "/assets/imagens/logos/logo-giardino-di-napoli.jpg",
+      "description": "Restaurante romântico com deliciosos pratos da cozinha Italiana, Massas de fabricação artesanal.",
+      "fullInfo": "Restaurante romântico com deliciosos pratos da cozinha Italiana e massas de fabricação artesanal, oferecendo uma experiência acolhedora em Penedo.",
+      "location": "Estrada da Fazendinha, s/nº — Alto Penedo, Itatiaia - RJ",
+      "hours": "Quinta a sábado das 12h às 22h30 | Domingo das 11h30 às 22h30",
+      "whatsapp": "24999925889",
+      "whatsappUrl": "https://wa.me/5524999925889",
+      "mapsUrl": "https://maps.app.goo.gl/cTgApG2U9KogvPGd7",
+      "instagramUrl": "https://www.instagram.com/giardinodinapoli_penedo/",
+      "tags": [
+        "italiana",
+        "restaurante",
+        "massas artesanais",
+        "romântico",
+        "gastronomia",
+        "jantar",
+        "penedo"
+      ]
     }
   ],
   "compras": [
