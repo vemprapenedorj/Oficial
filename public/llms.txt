@@ -14,6 +14,7 @@ As informações podem sofrer alterações. Para horários, preços, disponibili
 - [O que fazer](https://vemprapenedo.com.br/o-que-fazer/): passeios, atrações, cachoeiras e experiências.
 - [Onde ficar](https://vemprapenedo.com.br/onde-ficar/): hotéis, pousadas e opções de hospedagem.
 - [Gastronomia](https://vemprapenedo.com.br/gastronomia/): restaurantes, cafeterias e experiências gastronômicas.
+- [Eventos](https://vemprapenedo.com.br/eventos/): calendário e programação cultural oficial, incluindo a Temporada do Natal Luz em Penedo.
 - [Blog](https://vemprapenedo.com.br/blog/): roteiros, notícias e orientações para planejar uma viagem.
 - [Divulgue seu negócio](https://vemprapenedo.com.br/divulgue-seu-negocio): informações comerciais para empresas interessadas em divulgação no portal.
 

@@ -84,6 +84,7 @@ export const LOGO_BACKGROUND_BY_ID: Readonly<Record<string, string>> = {
   'lolita-penedo': '#FDFDFF',
   'kahvila-cafe': '#431909',
   'santa-claus-burger': '#FFFFFF',
+  'maukas-burguer': '#ff6a04',
   'maria-cuisine': '#1E1E1E',
   'vanilla-patisserie': '#84BD9A',
   'delicias-da-carol': '#FFFFFF',

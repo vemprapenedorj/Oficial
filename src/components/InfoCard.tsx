@@ -53,7 +53,7 @@ export const InfoCard = React.memo(function InfoCard({ item, onOpen }: InfoCardP
 
     if (logoBackgroundColor) {
       classes += "max-h-full max-w-full object-contain object-center p-4 m-auto";
-    } else if (item.id === 'rodrigo-dione') {
+    } else if (['rodrigo-dione', 'pousada-poco-do-amor'].includes(item.id)) {
       classes += "w-full h-full object-contain object-center";
     } else if (item.id === 'hotel-girassol') {
       classes += "w-full h-full object-contain object-center p-3";

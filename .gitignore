@@ -7,3 +7,18 @@ coverage/
 .env*
 !.env.example
 artifacts/
+
+# Arquivos locais de entrada e dados de terceiros do MazyOS
+dados/*
+!dados/README.md
+saidas/prospeccao/
+tmp/
+output/
+*.sqlite
+*.sqlite3
+*credentials*.json
+*service-account*.json
+secrets.json
+*.pem
+*.key
+.mcp.json

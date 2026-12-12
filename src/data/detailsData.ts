@@ -2117,6 +2117,29 @@ export const DETAILS_DATA: Record<string, DetailItem[]> = {
         "família",
         "suítes"
       ]
+    },
+    {
+      "id": "pousada-poco-do-amor",
+      "title": "Pousada Poço do Amor",
+      "category": "Hospedagem",
+      "isPremium": false,
+      "image": "/assets/imagens/logos/logo-pousada-poco-do-amor.jpg",
+      "description": "Hospedagem acolhedora em meio à natureza de Penedo, ideal para descanso com tranquilidade.",
+      "fullInfo": "Localizada em Penedo, a Pousada Poço do Amor oferece uma estadia acolhedora e tranquila para quem busca relaxar em contato com a natureza da Serra da Mantiqueira, com reservas disponíveis online.",
+      "location": "Penedo, Itatiaia - RJ",
+      "mapsUrl": "https://maps.app.goo.gl/GP2yb5g2r91gdRG18",
+      "instagramUrl": "https://www.instagram.com/pousada.pocodoamor/",
+      "bookingUrl": "https://www.booking.com/hotel/br/pousada-poco-do-amor.pt-br.html",
+      "tags": [
+        "pousada",
+        "hospedagem",
+        "penedo",
+        "natureza",
+        "descanso",
+        "aconchego",
+        "casal",
+        "tranquilidade"
+      ]
     }
   ],
   "gastronomia": [
@@ -3626,6 +3649,30 @@ export const DETAILS_DATA: Record<string, DetailItem[]> = {
       ],
       "whatsapp": "24992087767",
       "whatsappUrl": "https://wa.me/5524992087767"
+    },
+    {
+      "id": "maukas-burguer",
+      "title": "Maukas' Burguer",
+      "category": "Hamburgueria",
+      "isPremium": false,
+      "image": "/assets/imagens/logos/logo-maukas-burguer.jpg",
+      "description": "Hamburgueria em Penedo com lanches caprichados e sabor artesanal.",
+      "fullInfo": "Localizado em Penedo, o Maukas' Burguer é uma opção de hamburgueria na serra para quem busca hambúrgueres saborosos e lanches preparados na hora.",
+      "location": "Rua das Laranjeiras, 217 — Penedo, Itatiaia - RJ",
+      "hours": "Quarta a segunda, das 19h às 23h",
+      "whatsapp": "24999083191",
+      "whatsappUrl": "https://wa.me/5524999083191",
+      "mapsUrl": "https://maps.app.goo.gl/bPuRw9rcKvUUH9uH8",
+      "instagramUrl": "https://www.instagram.com/maukasburguer/",
+      "tags": [
+        "hamburgueria",
+        "burger",
+        "lanche",
+        "gastronomia",
+        "penedo",
+        "delivery",
+        "artesanal"
+      ]
     }
   ],
   "compras": [
@@ -4172,6 +4219,24 @@ export const DETAILS_DATA: Record<string, DetailItem[]> = {
     }
   ],
   "blog": [
+    {
+      "id": "natal-luz-penedo",
+      "title": "Natal Luz em Penedo 2026/2027: Guia Completo, Datas e Atrações",
+      "category": "Destaque",
+      "image": "/assets/imagens/eventos/natal-luz-penedo-tunel-de-luz.webp",
+      "description": "Tudo sobre o Natal Luz em Penedo 2026/2027: datas oficiais de 28/11 ao Carnaval, Túnel de Luz gigante, Casa do Papai Noel e dicas de viagem.",
+      "fullInfo": "Guia completo com tudo o que você precisa saber para curtir o Natal Luz em Penedo: programação oficial, Túnel de Luz, Pequena Finlândia, gastronomia e onde ficar.",
+      "tags": [
+        "natal luz em penedo",
+        "natal em penedo 2026",
+        "tunel de luz penedo",
+        "o que fazer em penedo",
+        "pequena finlandia natal",
+        "casa do papai noel penedo",
+        "turismo penedo"
+      ],
+      "date": "23/11/2026"
+    },
     {
       "id": "melhores-pizzarias-de-penedo",
       "title": "As 5 Melhores Pizzarias de Penedo RJ",
